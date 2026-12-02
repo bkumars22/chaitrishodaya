@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="assets/theme.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chaitrishodaya · AI quality systems</title>
@@ -1129,13 +1130,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     if (!host || !cv) return false;
     var R;
     try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch(e){ return false; }
-    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); R.setClearColor(0x04070F, 1);
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); R.setClearColor(CSMapNum(0x04070F), 1);
     var S = new T.Scene(), C = new T.PerspectiveCamera(48, 1, .1, 500), TAU = Math.PI * 2, tex = spriteTex();
     var small = window.innerWidth < 760;
     var disc = (function(){ var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 40, 64, 64, 64);
       r.addColorStop(0, 'rgba(255,255,255,.55)'); r.addColorStop(.8, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.beginPath(); g.arc(64, 64, 64, 0, 7); g.fill(); return new T.CanvasTexture(c); })();
     var add = T.AdditiveBlending;
-    var NAVY = new T.Color('#1B3A8A'), BLUE = new T.Color('#4F8DFF'), CYAN = new T.Color('#5EE6D0'), GOLD = new T.Color('#F2C76A'), PALE = new T.Color('#FFF3D0');
+    var NAVY = new T.Color(CSMap('#1B3A8A')), BLUE = new T.Color(CSMap('#4F8DFF')), CYAN = new T.Color(CSMap('#5EE6D0')), GOLD = new T.Color(CSMap('#F2C76A')), PALE = new T.Color(CSMap('#FFF3D0'));
 
     // the ocean: a grid of glowing points lifted by layered waves
     var NX = small ? 150 : 240, NZ = small ? 80 : 120, N = NX * NZ, SX = 160, SZ = 110;
@@ -1164,7 +1165,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
       S.add(new T.Points(g2, new T.PointsMaterial({ size: .7, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: add }))); })();
     // horizon glow and the sun of the lotus
     var suns = [];
-    [[0, 6, -110, 170, 70, 0x1B3A8A, .55], [0, 7, -105, 90, 40, 0xC8901A, .5], [0, 9, -100, 26, 26, 0xFFE3A0, .9]].forEach(function(q){ var s = new T.Sprite(new T.SpriteMaterial({ map: tex, color: q[5], transparent: true, opacity: q[6], blending: add, depthWrite: false })); s.position.set(q[0], q[1], q[2]); s.scale.set(q[3], q[4], 1); S.add(s); suns.push(s); });
+    [[0, 6, -110, 170, 70, CSMapNum(0x1B3A8A), .55], [0, 7, -105, 90, 40, CSMapNum(0xC8901A), .5], [0, 9, -100, 26, 26, CSMapNum(0xFFE3A0), .9]].forEach(function(q){ var s = new T.Sprite(new T.SpriteMaterial({ map: tex, color: q[5], transparent: true, opacity: q[6], blending: add, depthWrite: false })); s.position.set(q[0], q[1], q[2]); s.scale.set(q[3], q[4], 1); S.add(s); suns.push(s); });
 
     var mx = 0, my = 0, cx = 0, cy = 0, scrollP = 0, running = false, onScreen = true, last = performance.now(), time = 0, tmp = new T.Color();
     host.addEventListener('pointermove', function(e){ var rc = host.getBoundingClientRect(); mx = (e.clientX - rc.left) / rc.width * 2 - 1; my = (e.clientY - rc.top) / rc.height * 2 - 1; });
@@ -1217,7 +1218,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     if (!stage || !cv) return false;
     var kb = []; try { kb = JSON.parse(document.getElementById('askKB').textContent); } catch(e){}
     var order = [['qaip','QAIP',0],['zentravix','ZENTRAVIX',0],['scip','SCIP',0],['aria','ARIA',0],['bdis','BDIS',0],['mts','MTS',1],['bct','BCT',1],['utf','UTF',1],['locator','Locator',1],['aipq','AIPQ',2],['aimo','AIMO',3]];
-    var stages = [['Build','#E3B95A'],['Verify','#93ADE6'],['Gate','#F08A5D'],['Monitor','#5BC08A']];
+    var stages = [['Build',CSMap('#E3B95A')],['Verify',CSMap('#93ADE6')],['Gate',CSMap('#F08A5D')],['Monitor',CSMap('#5BC08A')]];
     var sys = order.map(function(o){
       var e = kb.filter(function(k){ return k.id === 'sys-' + o[0]; })[0] || { a: o[1] + ': ', l: [['', o[0]]] };
       var a = e.a, ci = a.indexOf(': '), name = a.slice(0, ci), rest = a.slice(ci + 2), ri = rest.indexOf(' Result: '), head = ri > -1 ? rest.slice(0, ri) : rest;
@@ -1289,7 +1290,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-of
     }
 
     var R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch(e){ stage.classList.add('flat'); return false; }
-    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); R.setClearColor(0x000000, 0);
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); R.setClearColor(CSMapNum(0x000000), 0);
     var S = new T.Scene(), C = new T.PerspectiveCamera(42, 1, .1, 60); C.position.set(0, .4, 8.4);
     var tex = spriteTex(), G = new T.Group(); S.add(G); G.rotation.x = .18;
     var pts = sys.map(function(s, i){ var th = i * (Math.PI * 2 * 1.18 / 10), y = 2.05 - i * .41, r = 2.7; return new T.Vector3(Math.cos(th) * r, y, Math.sin(th) * r); });
