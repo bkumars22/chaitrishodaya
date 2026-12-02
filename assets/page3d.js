@@ -3,6 +3,7 @@
    signals travelling between nodes. Colour accent follows the page's lifecycle stage.
    Falls back to the static CSS background when WebGL is unavailable or motion is reduced. */
 (function(){
+  var CSMap = window.CSMap || function(c){ return c; }, CSMapNum = window.CSMapNum || function(n){ return n; };
   var hero = document.querySelector('.page-hero');
   if (!hero) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +14,7 @@
   // stage accent per page
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   var stage = { qaip:0, zentravix:0, scip:0, aria:0, bdis:0, mts:1, bct:1, utf:1, locator:1, aipq:2, aimo:3 };
-  var accents = ['#E3B95A', '#93ADE6', '#F08A5D', '#5BC08A'];
+  var accents = [CSMap('#E3B95A'), CSMap('#93ADE6'), CSMap('#F08A5D'), CSMap('#5BC08A')];
   var accent = accents[stage[page] !== undefined ? stage[page] : 0];
   var stillName = ['gold', 'blue', 'coral', 'green'][stage[page] !== undefined ? stage[page] : 0];
 
@@ -34,13 +35,13 @@
     var R; try { R = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch(e){ return false; }
     hero.insertBefore(cv, hero.firstChild);
     var tag = document.createElement('span'); tag.className = 'ph-tag'; tag.textContent = 'Live 3D · move your pointer'; hero.appendChild(tag);
-    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); R.setClearColor(0x000000, 0);
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75)); R.setClearColor(CSMapNum(0x000000), 0);
     var S = new T.Scene(), C = new T.PerspectiveCamera(45, 1, .1, 100); C.position.set(0, 0, 9);
     var tex = (function(){ var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d'), r = g.createRadialGradient(32,32,0,32,32,32);
       r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(.25,'rgba(255,255,255,.7)'); r.addColorStop(.6,'rgba(255,255,255,.14)'); r.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0,0,64,64); return new T.CanvasTexture(c); })();
     function pmat(size){ return new T.PointsMaterial({ size: size, map: tex, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, sizeAttenuation: true }); }
     var G = new T.Group(); S.add(G); G.rotation.z = .18;
-    var gold = new T.Color('#E3B95A'), pale = new T.Color('#FFF0C8'), acc = new T.Color(accent), c = new T.Color();
+    var gold = new T.Color(CSMap('#E3B95A')), pale = new T.Color(CSMap('#FFF0C8')), acc = new T.Color(accent), c = new T.Color();
 
     // globe nodes (fibonacci sphere)
     var N = 380, RAD = 2.1, P = [], pos = [], col = [];
@@ -62,7 +63,7 @@
     var lg = new T.BufferGeometry(); lg.setAttribute('position', new T.Float32BufferAttribute(lp, 3));
     G.add(new T.LineSegments(lg, new T.LineBasicMaterial({ color: gold, transparent: true, opacity: .26, blending: T.AdditiveBlending, depthWrite: false })));
     // core glow
-    var core = new T.Sprite(new T.SpriteMaterial({ map: tex, color: 0xFFB648, transparent: true, opacity: .32, blending: T.AdditiveBlending, depthWrite: false })); core.scale.set(5.2, 5.2, 1); G.add(core);
+    var core = new T.Sprite(new T.SpriteMaterial({ map: tex, color: CSMapNum(0xFFB648), transparent: true, opacity: .32, blending: T.AdditiveBlending, depthWrite: false })); core.scale.set(5.2, 5.2, 1); G.add(core);
 
     // signals: arcs above the surface with travelling pulses (accent colour)
     var arcs = [], AP = new Float32Array(26 * 3), AC = new Float32Array(26 * 3);
